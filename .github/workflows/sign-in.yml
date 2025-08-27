@@ -1,0 +1,41 @@
+name: Daily Sign In
+
+on:
+  schedule:
+    # 每天 UTC 时间 00:00 执行（北京时间 10:00）
+    - cron: '0 2 * * *'
+  workflow_dispatch:  # 允许手动触发
+    inputs:
+      debug:
+        description: 'Run in debug mode'
+        required: false
+        default: 'false'
+
+jobs:
+  sign-in:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Start Signing In
+        run: |
+          echo "🎯 开始签到任务..."
+          curl 'https://anyrouter.top/api/user/sign_in' \
+            -X 'POST' \
+            -H 'accept: application/json, text/plain, */*' \
+            -H 'accept-language: zh-CN,zh;q=0.9,en;q=0.8' \
+            -H 'cache-control: no-store' \
+            -H 'content-length: 0' \
+            -H 'new-api-user: 65830' \
+            -H 'origin: https://anyrouter.top' \
+            -H 'priority: u=1, i' \
+            -H 'referer: https://anyrouter.top/console' \
+            -H 'sec-ch-ua: "Not;A=Brand";v="99", "Google Chrome";v="139", "Chromium";v="139"' \
+            -H 'sec-ch-ua-mobile: ?0' \
+            -H 'sec-ch-ua-platform: "Windows"' \
+            -H 'sec-fetch-dest: empty' \
+            -H 'sec-fetch-mode: cors' \
+            -H 'sec-fetch-site: same-origin' \
+            -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36' \
+            -b 'session=${{ secrets.SESSION }}; acw_tc=${{ secrets.ACW_TC }}; cdn_sec_tc=${{ secrets.CDN_SEC_TC }}; acw_sc__v2=${{ secrets.ACW_SC_V2 }}' \
+            --compressed
+
+          echo "✅ 签到请求已发送"
